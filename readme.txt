@@ -1,0 +1,84 @@
+=== AI Chat Widget & Forms by AIsh.li ===
+Contributors: aishli
+Tags: ai chat, chat widget, chatbot, conversational form, gemini
+Requires at least: 6.2
+Tested up to: 6.8
+Stable tag: 1.0.0
+Requires PHP: 7.4
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Embed privacy-first AI chat widgets and JSON Schema conversational forms on any WordPress site with origin whitelisting and zero model training.
+
+== Description ==
+
+**AI Chat Widget & Forms by AIsh.li** connects your WordPress site to custom AI agents, customer support chat widgets, and progressive JSON Schema conversational forms powered by [AIsh.li](https://aish.li).
+
+Instead of loading bloated scripts that clash with your theme CSS, the widget renders as a lightweight `<ai-chat>` Web Component isolated inside a sandboxed iframe with domain origin whitelisting.
+
+= Key Features =
+
+* **Two-Step Setup**: Enter your Public Agent ID under **Settings -> AIsh.li Chat** and whitelist your site domain.
+* **Sitewide Widget or `[aish_chat]` Shortcode**: Show the floating widget across all public pages, or place it selectively on Support, Contact, or Booking pages.
+* **Conversational Forms**: Collect structured lead, booking, or support fields through natural multi-turn dialogue.
+* **Sandboxed iframe Isolation**: Zero CSS/JS collisions with your WordPress theme or page builder.
+* **Zero Tracking Cookies in Widget**: Embedded `<ai-chat>` widgets do not load Google Analytics, advertising cookies, or session replay scripts.
+* **Commercial Zero-Training Inference**: Prompts and visitor conversations are not used to train foundation models.
+* **Optional Display Modes**: Configure `open`, `max`, `dock` (desktop right-hand side panel), `history`, and offline `demo` replay attributes.
+
+Try the interactive sandbox without signup at [trychatwidget.com](https://trychatwidget.com).
+
+== Installation ==
+
+1. Upload the `ai-chat-widget-forms-by-aishli` folder to `/wp-content/plugins/` (or install via **Plugins -> Add New**).
+2. Activate the plugin through the **Plugins** screen in WordPress.
+3. Whitelist your site origin (shown automatically on the plugin settings page) under [Widget Sites](https://aish.li/en/keys/widgets) in your AIsh.li account.
+4. Set your agent visibility to **Public** under [Agents](https://aish.li/en/agents).
+5. Open **Settings -> AIsh.li Chat**, enter your Agent ID (for example `your-account/support`), enable the sitewide footer widget or use the `[aish_chat]` shortcode, and click **Save Changes**.
+
+= Shortcode Examples =
+
+* `[aish_chat agent="your-account/your-agent"]`
+* `[aish_chat agent="demo/restaurant" dock="true" open="true"]`
+* `[aish_chat agent="your-account/support" history="on" max="true"]`
+
+== External Services ==
+
+This plugin connects to the AIsh.li platform to load the embeddable `<ai-chat>` chat widget and process visitor chat conversations. No scripts or requests are sent unless a valid Agent ID is active on the page (via the sitewide footer option or the `[aish_chat]` shortcode).
+
+* **Widget Script CDN (`https://widget.aish.li/widget.js`)**: Loaded asynchronously when the widget is displayed so the `<ai-chat>` Web Component and sandboxed iframe can render.
+* **AIsh.li Runtime API (`https://api.aish.li`)**: When a website visitor opens the widget and submits a message, the visitor's message, session identifier, and host site origin (for whitelist verification) are sent to AIsh.li to generate the AI response and return structured form outputs if configured.
+
+For full legal and privacy details, see:
+
+* [AIsh.li Terms of Service](https://aish.li/en/docs/terms)
+* [AIsh.li Privacy Policy](https://aish.li/en/docs/privacy)
+* [GDPR Compliance Guide](https://aish.li/en/docs/gdpr)
+
+== Frequently Asked Questions ==
+
+= Do I need an AIsh.li account? =
+
+Yes. You can create a free account with 50 starter trial credits at [aish.li](https://aish.li) (or bring your own Gemini API key via BYOK).
+
+= Why does the widget show an origin error? =
+
+For quota security, AIsh.li blocks embeds from unregistered domains. Copy the exact origin displayed at the top of **Settings -> AIsh.li Chat** and add it under [Widget Sites](https://aish.li/en/keys/widgets).
+
+= Will the widget break my theme CSS or slow down my site? =
+
+No. The loader script is loaded asynchronously as an ES module (`type="module" async`) only on pages where the widget is enabled, and the chat UI renders inside a sandboxed iframe.
+
+= Are visitor messages used to train AI models? =
+
+No. Commercial inference APIs used by AIsh.li prohibit training foundation models on customer and visitor conversations.
+
+== Screenshots ==
+
+1. Settings screen under Settings -> AIsh.li Chat with automatic origin whitelist helper and shortcode examples.
+2. Embedded <ai-chat> widget running inside a sandboxed iframe on a WordPress page.
+
+== Changelog ==
+
+= 1.0.0 =
+* Initial release with Settings API configuration, automatic site origin helper, sitewide footer embed, `[aish_chat]` shortcode, ES module script loading, and clean uninstall support.
