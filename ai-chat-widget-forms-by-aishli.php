@@ -290,9 +290,9 @@ function aishli_chat_render_sitewide_footer() {
 add_action( 'wp_footer', 'aishli_chat_render_sitewide_footer' );
 
 /**
- * Registers the [aish_chat] shortcode for embedding on specific pages or posts.
+ * Registers the [aishli_chat] shortcode for embedding on specific pages or posts.
  *
- * Example: [aish_chat agent="your-account/your-agent" dock="true" open="true"]
+ * Example: [aishli_chat agent="your-account/your-agent" dock="true" open="true"]
  *
  * @param array<string, string>|string $atts Shortcode attributes.
  * @return string
@@ -309,7 +309,7 @@ function aishli_chat_shortcode( $atts ) {
 			'demo'    => '',
 		),
 		is_array( $atts ) ? $atts : array(),
-		'aish_chat'
+		'aishli_chat'
 	);
 
 	$attrs = array(
@@ -329,7 +329,7 @@ function aishli_chat_shortcode( $atts ) {
 	aishli_chat_enqueue_widget_script();
 	return $tag;
 }
-add_shortcode( 'aish_chat', 'aishli_chat_shortcode' );
+add_shortcode( 'aishli_chat', 'aishli_chat_shortcode' );
 
 /**
  * Registers the plugin settings page under Settings -> AIsh.li Chat.
@@ -521,10 +521,10 @@ function aishli_chat_render_settings_page() {
 		</form>
 
 		<h2><?php echo esc_html__( 'Shortcode Usage', 'ai-chat-widget-forms-by-aishli' ); ?></h2>
-		<p><?php echo esc_html__( 'Embed the widget or a conversational form on specific pages or posts with the [aish_chat] shortcode:', 'ai-chat-widget-forms-by-aishli' ); ?></p>
-		<pre><code>[aish_chat agent="your-account/your-agent"]
-[aish_chat agent="demo/restaurant" dock="true" open="true"]
-[aish_chat agent="your-account/support" history="on" max="true"]</code></pre>
+		<p><?php echo esc_html__( 'Embed the widget or a conversational form on specific pages or posts with the [aishli_chat] shortcode:', 'ai-chat-widget-forms-by-aishli' ); ?></p>
+		<pre><code>[aishli_chat agent="your-account/your-agent"]
+[aishli_chat agent="demo/restaurant" dock="true" open="true"]
+[aishli_chat agent="your-account/support" history="on" max="true"]</code></pre>
 
 		<p class="description">
 			<?php

@@ -13,7 +13,7 @@ Try the live sandbox without signup at [trychatwidget.com](https://trychatwidget
 
 - Admin settings page under **Settings -> AIsh.li Chat** with automatic site origin detection for domain whitelisting
 - Sitewide floating footer widget toggle (`open`, `max`, `dock`, `history`)
-- `[aish_chat]` shortcode for embedding on specific pages or posts
+- `[aishli_chat]` shortcode for embedding on specific pages or posts
 - ES module script loading (`wp_enqueue_script_module()` on WP 6.5+, classic fallback on WP 6.2–6.4)
 - Zero Google Analytics or advertising cookies inside embedded `<ai-chat>` widgets
 - Clean `uninstall.php` removing saved plugin options
@@ -21,10 +21,20 @@ Try the live sandbox without signup at [trychatwidget.com](https://trychatwidget
 ## Shortcode Examples
 
 ```text
-[aish_chat agent="your-account/your-agent"]
-[aish_chat agent="demo/restaurant" dock="true" open="true"]
-[aish_chat agent="your-account/support" history="on" max="true"]
+[aishli_chat agent="your-account/your-agent"]
+[aishli_chat agent="demo/restaurant" dock="true" open="true"]
+[aishli_chat agent="your-account/support" history="on" max="true"]
 ```
+
+## Local Testing with WordPress Playground
+
+Test the plugin in an ephemeral local WordPress instance with zero database setup:
+
+```bash
+npx --yes @wp-playground/cli server --auto-mount
+```
+
+Then activate the plugin under **Plugins**, whitelist `http://127.0.0.1:9400` in [Widget Sites](https://aish.li/en/keys/widgets), enter a Public Agent ID under **Settings -> AIsh.li Chat**, and save.
 
 ## External Services
 

@@ -19,7 +19,7 @@ Instead of loading bloated scripts that clash with your theme CSS, the widget re
 = Key Features =
 
 * **Two-Step Setup**: Enter your Public Agent ID under **Settings -> AIsh.li Chat** and whitelist your site domain.
-* **Sitewide Widget or `[aish_chat]` Shortcode**: Show the floating widget across all public pages, or place it selectively on Support, Contact, or Booking pages.
+* **Sitewide Widget or `[aishli_chat]` Shortcode**: Show the floating widget across all public pages, or place it selectively on Support, Contact, or Booking pages.
 * **Conversational Forms**: Collect structured lead, booking, or support fields through natural multi-turn dialogue.
 * **Sandboxed iframe Isolation**: Zero CSS/JS collisions with your WordPress theme or page builder.
 * **Zero Tracking Cookies in Widget**: Embedded `<ai-chat>` widgets do not load Google Analytics, advertising cookies, or session replay scripts.
@@ -34,17 +34,17 @@ Try the interactive sandbox without signup at [trychatwidget.com](https://trycha
 2. Activate the plugin through the **Plugins** screen in WordPress.
 3. Whitelist your site origin (shown automatically on the plugin settings page) under [Widget Sites](https://aish.li/en/keys/widgets) in your AIsh.li account.
 4. Set your agent visibility to **Public** under [Agents](https://aish.li/en/agents).
-5. Open **Settings -> AIsh.li Chat**, enter your Agent ID (for example `your-account/support`), enable the sitewide footer widget or use the `[aish_chat]` shortcode, and click **Save Changes**.
+5. Open **Settings -> AIsh.li Chat**, enter your Agent ID (for example `your-account/support`), enable the sitewide footer widget or use the `[aishli_chat]` shortcode, and click **Save Changes**.
 
 = Shortcode Examples =
 
-* `[aish_chat agent="your-account/your-agent"]`
-* `[aish_chat agent="demo/restaurant" dock="true" open="true"]`
-* `[aish_chat agent="your-account/support" history="on" max="true"]`
+* `[aishli_chat agent="your-account/your-agent"]`
+* `[aishli_chat agent="demo/restaurant" dock="true" open="true"]`
+* `[aishli_chat agent="your-account/support" history="on" max="true"]`
 
 == External Services ==
 
-This plugin connects to the AIsh.li platform to load the embeddable `<ai-chat>` chat widget and process visitor chat conversations. No scripts or requests are sent unless a valid Agent ID is active on the page (via the sitewide footer option or the `[aish_chat]` shortcode).
+This plugin connects to the AIsh.li platform to load the embeddable `<ai-chat>` chat widget and process visitor chat conversations. No scripts or requests are sent unless a valid Agent ID is active on the page (via the sitewide footer option or the `[aishli_chat]` shortcode).
 
 * **Widget Script CDN (`https://widget.aish.li/widget.js`)**: Loaded asynchronously when the widget is displayed so the `<ai-chat>` Web Component and sandboxed iframe can render.
 * **AIsh.li Runtime API (`https://api.aish.li`)**: When a website visitor opens the widget and submits a message, the visitor's message, session identifier, and host site origin (for whitelist verification) are sent to AIsh.li to generate the AI response and return structured form outputs if configured.
@@ -81,4 +81,4 @@ No. Commercial inference APIs used by AIsh.li prohibit training foundation model
 == Changelog ==
 
 = 1.0.0 =
-* Initial release with Settings API configuration, automatic site origin helper, sitewide footer embed, `[aish_chat]` shortcode, ES module script loading, and clean uninstall support.
+* Initial release with Settings API configuration, automatic site origin helper, sitewide footer embed, `[aishli_chat]` shortcode, ES module script loading, and clean uninstall support.
