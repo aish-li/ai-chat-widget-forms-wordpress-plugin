@@ -16,5 +16,5 @@ jobs:
         env:
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
-          SLUG: ai-chat-widget-forms-by-aishli
+          SLUG: ai-chat-widget-forms-by-aish-li
           ASSETS_DIR: .wordpress-org

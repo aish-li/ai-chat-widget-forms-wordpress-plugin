@@ -30,7 +30,7 @@ Try the interactive sandbox without signup at [trychatwidget.com](https://trycha
 
 == Installation ==
 
-1. Upload the `ai-chat-widget-forms-by-aishli` folder to `/wp-content/plugins/` (or install via **Plugins -> Add New**).
+1. Upload the `ai-chat-widget-forms-by-aish-li` folder to `/wp-content/plugins/` (or install via **Plugins -> Add New**).
 2. Activate the plugin through the **Plugins** screen in WordPress.
 3. Whitelist your site origin (shown automatically on the plugin settings page) under [Widget Sites](https://aish.li/en/keys/widgets) in your AIsh.li account.
 4. Set your agent visibility to **Public** under [Agents](https://aish.li/en/agents).

@@ -26,4 +26,4 @@ jobs:
       - uses: actions/checkout@v4
       - uses: WordPress/plugin-check-action@v1
         with:
-          slug: ai-chat-widget-forms-by-aishli
+          slug: ai-chat-widget-forms-by-aish-li
