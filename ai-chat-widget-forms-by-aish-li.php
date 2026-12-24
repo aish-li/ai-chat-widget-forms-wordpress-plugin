@@ -29,12 +29,12 @@ define( 'AISHLI_CHAT_SCRIPT_URL', 'https://widget.aish.li/widget.js' );
  */
 function aishli_chat_default_settings() {
 	return array(
-		'agent'   => '',
-		'enabled' => false,
-		'open'    => false,
-		'max'     => false,
-		'dock'    => false,
-		'history' => false,
+		'agent'        => '',
+		'enabled'      => false,
+		'open'         => false,
+		'max'          => false,
+		'dock'         => false,
+		'page_context' => true,
 	);
 }
 
@@ -141,12 +141,12 @@ function aishli_chat_sanitize_settings( $input ) {
 	}
 
 	return array(
-		'agent'   => $agent,
-		'enabled' => ! empty( $input['enabled'] ),
-		'open'    => ! empty( $input['open'] ),
-		'max'     => ! empty( $input['max'] ),
-		'dock'    => ! empty( $input['dock'] ),
-		'history' => ! empty( $input['history'] ),
+		'agent'        => $agent,
+		'enabled'      => ! empty( $input['enabled'] ),
+		'open'         => ! empty( $input['open'] ),
+		'max'          => ! empty( $input['max'] ),
+		'dock'         => ! empty( $input['dock'] ),
+		'page_context' => ! empty( $input['page_context'] ),
 	);
 }
 
@@ -230,19 +230,17 @@ function aishli_chat_render_tag( $attrs ) {
 	if ( ! empty( $attrs['dock'] ) ) {
 		$parts[] = 'dock';
 	}
-	if ( isset( $attrs['history'] ) ) {
-		$history_raw = $attrs['history'];
-		if ( is_bool( $history_raw ) ) {
-			if ( $history_raw ) {
-				$parts[] = 'history="on"';
-			}
+	if ( isset( $attrs['page_context'] ) ) {
+		$page_context_raw = $attrs['page_context'];
+		$is_disabled      = false;
+		if ( is_bool( $page_context_raw ) ) {
+			$is_disabled = ! $page_context_raw;
 		} else {
-			$history_norm = strtolower( trim( (string) $history_raw ) );
-			if ( in_array( $history_norm, array( 'on', '1', 'true', 'yes' ), true ) ) {
-				$parts[] = 'history="on"';
-			} elseif ( in_array( $history_norm, array( 'off', '0', 'false', 'no' ), true ) ) {
-				$parts[] = 'history="off"';
-			}
+			$page_context_norm = strtolower( trim( (string) $page_context_raw ) );
+			$is_disabled       = in_array( $page_context_norm, array( 'off', '0', 'false', 'no' ), true );
+		}
+		if ( $is_disabled ) {
+			$parts[] = 'page-context="off"';
 		}
 	}
 	if ( ! empty( $attrs['demo'] ) ) {
@@ -301,24 +299,24 @@ function aishli_chat_shortcode( $atts ) {
 	$settings = aishli_chat_get_settings();
 	$merged   = shortcode_atts(
 		array(
-			'agent'   => (string) $settings['agent'],
-			'open'    => ! empty( $settings['open'] ) ? 'true' : 'false',
-			'max'     => ! empty( $settings['max'] ) ? 'true' : 'false',
-			'dock'    => ! empty( $settings['dock'] ) ? 'true' : 'false',
-			'history' => ! empty( $settings['history'] ) ? 'on' : '',
-			'demo'    => '',
+			'agent'        => (string) $settings['agent'],
+			'open'         => ! empty( $settings['open'] ) ? 'true' : 'false',
+			'max'          => ! empty( $settings['max'] ) ? 'true' : 'false',
+			'dock'         => ! empty( $settings['dock'] ) ? 'true' : 'false',
+			'page_context' => ! empty( $settings['page_context'] ) ? 'on' : 'off',
+			'demo'         => '',
 		),
 		is_array( $atts ) ? $atts : array(),
 		'aishli_chat'
 	);
 
 	$attrs = array(
-		'agent'   => $merged['agent'],
-		'open'    => aishli_chat_to_bool( $merged['open'] ),
-		'max'     => aishli_chat_to_bool( $merged['max'] ),
-		'dock'    => aishli_chat_to_bool( $merged['dock'] ),
-		'history' => $merged['history'],
-		'demo'    => $merged['demo'],
+		'agent'        => $merged['agent'],
+		'open'         => aishli_chat_to_bool( $merged['open'] ),
+		'max'          => aishli_chat_to_bool( $merged['max'] ),
+		'dock'         => aishli_chat_to_bool( $merged['dock'] ),
+		'page_context' => $merged['page_context'],
+		'demo'         => $merged['demo'],
 	);
 
 	$tag = aishli_chat_render_tag( $attrs );
@@ -423,14 +421,14 @@ function aishli_chat_register_settings() {
 	);
 
 	add_settings_field(
-		'aishli_chat_history',
-		__( 'Session History Menu', 'ai-chat-widget-forms-by-aish-li' ),
+		'aishli_chat_page_context',
+		__( 'Share Page URL Context', 'ai-chat-widget-forms-by-aish-li' ),
 		'aishli_chat_field_checkbox',
 		'ai-chat-widget-forms-by-aish-li',
 		'aishli_chat_main_section',
 		array(
-			'key'   => 'history',
-			'label' => __( 'Show the session history button so visitors can revisit past chats', 'ai-chat-widget-forms-by-aish-li' ),
+			'key'   => 'page_context',
+			'label' => __( 'Share sanitized page URL (origin + path only; query strings and hashes stripped). Uncheck to emit page-context="off". Only publicly accessible pages can be fetched by HTTP-enabled agents.', 'ai-chat-widget-forms-by-aish-li' ),
 		)
 	);
 }
@@ -524,7 +522,8 @@ function aishli_chat_render_settings_page() {
 		<p><?php echo esc_html__( 'Embed the widget or a conversational form on specific pages or posts with the [aishli_chat] shortcode:', 'ai-chat-widget-forms-by-aish-li' ); ?></p>
 		<pre><code>[aishli_chat agent="your-account/your-agent"]
 [aishli_chat agent="demo/restaurant" dock="true" open="true"]
-[aishli_chat agent="your-account/support" history="on" max="true"]</code></pre>
+[aishli_chat agent="your-account/support" max="true"]
+[aishli_chat agent="your-account/support" page_context="off"]</code></pre>
 
 		<p class="description">
 			<?php

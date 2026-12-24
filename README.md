@@ -12,7 +12,7 @@ Try the live sandbox without signup at [trychatwidget.com](https://trychatwidget
 ## Features
 
 - Admin settings page under **Settings -> AIsh.li Chat** with automatic site origin detection for domain whitelisting
-- Sitewide floating footer widget toggle (`open`, `max`, `dock`, `history`)
+- Sitewide floating footer widget toggle (`open`, `max`, `dock`, `page_context`)
 - `[aishli_chat]` shortcode for embedding on specific pages or posts
 - ES module script loading (`wp_enqueue_script_module()` on WP 6.5+, classic fallback on WP 6.2–6.4)
 - Zero Google Analytics or advertising cookies inside embedded `<ai-chat>` widgets
@@ -23,7 +23,8 @@ Try the live sandbox without signup at [trychatwidget.com](https://trychatwidget
 ```text
 [aishli_chat agent="your-account/your-agent"]
 [aishli_chat agent="demo/restaurant" dock="true" open="true"]
-[aishli_chat agent="your-account/support" history="on" max="true"]
+[aishli_chat agent="your-account/support" max="true"]
+[aishli_chat agent="your-account/support" page_context="off"]
 ```
 
 ## Local Testing with WordPress Playground
@@ -38,7 +39,7 @@ Then activate the plugin under **Plugins**, whitelist `http://127.0.0.1:9400` in
 
 ## External Services
 
-When enabled on a page with a valid Agent ID, this plugin loads `https://widget.aish.li/widget.js` and sends visitor chat messages and host origin headers to `https://api.aish.li` (operated by AIsh.li). See the [Terms of Service](https://aish.li/en/docs/terms), [Privacy Policy](https://aish.li/en/docs/privacy), and [GDPR Compliance Guide](https://aish.li/en/docs/gdpr).
+When enabled on a page with a valid Agent ID, this plugin loads `https://widget.aish.li/widget.js` and sends visitor chat messages, host origin headers, and (by default) the visitor's sanitized page URL (`origin + pathname` only — query strings and hash fragments are stripped) to `https://api.aish.li` (operated by AIsh.li). Uncheck **Share Page URL Context** in settings or pass `page_context="off"` to the shortcode to disable page URL sharing. Only publicly accessible pages can be fetched by HTTP-enabled agents (host cookies and login tokens are never read or forwarded). See the [Terms of Service](https://aish.li/en/docs/terms), [Privacy Policy](https://aish.li/en/docs/privacy), and [GDPR Compliance Guide](https://aish.li/en/docs/gdpr).
 
 ## Documentation & Links
 

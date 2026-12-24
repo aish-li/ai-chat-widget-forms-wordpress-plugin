@@ -24,7 +24,7 @@ Instead of loading bloated scripts that clash with your theme CSS, the widget re
 * **Sandboxed iframe Isolation**: Zero CSS/JS collisions with your WordPress theme or page builder.
 * **Zero Tracking Cookies in Widget**: Embedded `<ai-chat>` widgets do not load Google Analytics, advertising cookies, or session replay scripts.
 * **Commercial Zero-Training Inference**: Prompts and visitor conversations are not used to train foundation models.
-* **Optional Display Modes**: Configure `open`, `max`, `dock` (desktop right-hand side panel), `history`, and offline `demo` replay attributes.
+* **Optional Display Modes**: Configure `open`, `max`, `dock` (desktop right-hand side panel), `page_context` (default on; opt out with `page_context="off"`), and offline `demo` replay attributes.
 
 Try the interactive sandbox without signup at [trychatwidget.com](https://trychatwidget.com).
 
@@ -40,14 +40,15 @@ Try the interactive sandbox without signup at [trychatwidget.com](https://trycha
 
 * `[aishli_chat agent="your-account/your-agent"]`
 * `[aishli_chat agent="demo/restaurant" dock="true" open="true"]`
-* `[aishli_chat agent="your-account/support" history="on" max="true"]`
+* `[aishli_chat agent="your-account/support" max="true"]`
+* `[aishli_chat agent="your-account/support" page_context="off"]`
 
 == External Services ==
 
 This plugin connects to the AIsh.li platform to load the embeddable `<ai-chat>` chat widget and process visitor chat conversations. No scripts or requests are sent unless a valid Agent ID is active on the page (via the sitewide footer option or the `[aishli_chat]` shortcode).
 
 * **Widget Script CDN (`https://widget.aish.li/widget.js`)**: Loaded asynchronously when the widget is displayed so the `<ai-chat>` Web Component and sandboxed iframe can render.
-* **AIsh.li Runtime API (`https://api.aish.li`)**: When a website visitor opens the widget and submits a message, the visitor's message, session identifier, and host site origin (for whitelist verification) are sent to AIsh.li to generate the AI response and return structured form outputs if configured.
+* **AIsh.li Runtime API (`https://api.aish.li`)**: When a website visitor opens the widget and submits a message, the visitor's message, session identifier, host site origin (for whitelist verification), and by default the visitor's sanitized page URL (`origin + pathname` only; query strings and hash fragments stripped) are sent to AIsh.li to generate the AI response and return structured form outputs if configured. Disable page URL sharing globally under **Settings -> AIsh.li Chat** or per page with `[aishli_chat ... page_context="off"]`. Only publicly accessible pages can be fetched by HTTP-enabled agents (host cookies and auth tokens are never read or forwarded).
 
 For full legal and privacy details, see:
 
