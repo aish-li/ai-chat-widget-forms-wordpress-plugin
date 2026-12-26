@@ -24,7 +24,7 @@ Instead of loading bloated scripts that clash with your theme CSS, the widget re
 * **Sandboxed iframe Isolation**: Zero CSS/JS collisions with your WordPress theme or page builder.
 * **Zero Tracking Cookies in Widget**: Embedded `<ai-chat>` widgets do not load Google Analytics, advertising cookies, or session replay scripts.
 * **Commercial Zero-Training Inference**: Prompts and visitor conversations are not used to train foundation models.
-* **Optional Display Modes**: Configure `open`, `max`, `dock` (desktop right-hand side panel), `page_context` (default on; opt out with `page_context="off"`), and offline `demo` replay attributes.
+* **Optional Display Modes**: Configure `open`, `max`, `dock` (desktop right-hand side panel), `theme` (`auto`, `light`, or `dark`; default `auto` follows visitor system preference), `page_context` (default on; opt out with `page_context="off"`), and offline `demo` replay attributes.
 
 Try the interactive sandbox without signup at [trychatwidget.com](https://trychatwidget.com).
 
@@ -42,6 +42,7 @@ Try the interactive sandbox without signup at [trychatwidget.com](https://trycha
 * `[aishli_chat agent="demo/restaurant" dock="true" open="true"]`
 * `[aishli_chat agent="your-account/support" max="true"]`
 * `[aishli_chat agent="your-account/support" page_context="off"]`
+* `[aishli_chat agent="your-account/support" theme="light"]`
 
 == External Services ==
 

@@ -35,6 +35,7 @@ function aishli_chat_default_settings() {
 		'max'          => false,
 		'dock'         => false,
 		'page_context' => true,
+		'theme'        => 'auto',
 	);
 }
 
@@ -76,6 +77,20 @@ function aishli_chat_sanitize_demo( $demo ) {
 		return $demo;
 	}
 	return '';
+}
+
+/**
+ * Sanitizes and validates a widget color theme value.
+ *
+ * @param string $theme Raw theme attribute or setting value.
+ * @return string One of 'auto', 'light', or 'dark'.
+ */
+function aishli_chat_sanitize_theme( $theme ) {
+	$normalized = strtolower( trim( (string) $theme ) );
+	if ( in_array( $normalized, array( 'auto', 'light', 'dark' ), true ) ) {
+		return $normalized;
+	}
+	return 'auto';
 }
 
 /**
@@ -147,6 +162,7 @@ function aishli_chat_sanitize_settings( $input ) {
 		'max'          => ! empty( $input['max'] ),
 		'dock'         => ! empty( $input['dock'] ),
 		'page_context' => ! empty( $input['page_context'] ),
+		'theme'        => aishli_chat_sanitize_theme( isset( $input['theme'] ) ? wp_unslash( $input['theme'] ) : 'auto' ),
 	);
 }
 
@@ -243,6 +259,12 @@ function aishli_chat_render_tag( $attrs ) {
 			$parts[] = 'page-context="off"';
 		}
 	}
+	if ( isset( $attrs['theme'] ) ) {
+		$theme = aishli_chat_sanitize_theme( (string) $attrs['theme'] );
+		if ( 'auto' !== $theme ) {
+			$parts[] = 'theme="' . esc_attr( $theme ) . '"';
+		}
+	}
 	if ( ! empty( $attrs['demo'] ) ) {
 		$demo = aishli_chat_sanitize_demo( (string) $attrs['demo'] );
 		if ( '' !== $demo ) {
@@ -304,6 +326,7 @@ function aishli_chat_shortcode( $atts ) {
 			'max'          => ! empty( $settings['max'] ) ? 'true' : 'false',
 			'dock'         => ! empty( $settings['dock'] ) ? 'true' : 'false',
 			'page_context' => ! empty( $settings['page_context'] ) ? 'on' : 'off',
+			'theme'        => isset( $settings['theme'] ) ? aishli_chat_sanitize_theme( (string) $settings['theme'] ) : 'auto',
 			'demo'         => '',
 		),
 		is_array( $atts ) ? $atts : array(),
@@ -316,6 +339,7 @@ function aishli_chat_shortcode( $atts ) {
 		'max'          => aishli_chat_to_bool( $merged['max'] ),
 		'dock'         => aishli_chat_to_bool( $merged['dock'] ),
 		'page_context' => $merged['page_context'],
+		'theme'        => $merged['theme'],
 		'demo'         => $merged['demo'],
 	);
 
@@ -431,6 +455,14 @@ function aishli_chat_register_settings() {
 			'label' => __( 'Share sanitized page URL (origin + path only; query strings and hashes stripped). Uncheck to emit page-context="off". Only publicly accessible pages can be fetched by HTTP-enabled agents.', 'ai-chat-widget-forms-by-aish-li' ),
 		)
 	);
+
+	add_settings_field(
+		'aishli_chat_theme',
+		__( 'Color Theme', 'ai-chat-widget-forms-by-aish-li' ),
+		'aishli_chat_field_theme',
+		'ai-chat-widget-forms-by-aish-li',
+		'aishli_chat_main_section'
+	);
 }
 add_action( 'admin_init', 'aishli_chat_register_settings' );
 
@@ -484,6 +516,33 @@ function aishli_chat_field_checkbox( $args ) {
 }
 
 /**
+ * Renders the Color Theme select settings field.
+ */
+function aishli_chat_field_theme() {
+	$settings = aishli_chat_get_settings();
+	$theme    = aishli_chat_sanitize_theme( isset( $settings['theme'] ) ? (string) $settings['theme'] : 'auto' );
+	?>
+	<select
+		id="aishli_chat_theme"
+		name="<?php echo esc_attr( AISHLI_CHAT_OPTION ); ?>[theme]"
+	>
+		<option value="auto" <?php selected( $theme, 'auto' ); ?>>
+			<?php echo esc_html__( 'Auto (match visitor system preference)', 'ai-chat-widget-forms-by-aish-li' ); ?>
+		</option>
+		<option value="light" <?php selected( $theme, 'light' ); ?>>
+			<?php echo esc_html__( 'Light', 'ai-chat-widget-forms-by-aish-li' ); ?>
+		</option>
+		<option value="dark" <?php selected( $theme, 'dark' ); ?>>
+			<?php echo esc_html__( 'Dark', 'ai-chat-widget-forms-by-aish-li' ); ?>
+		</option>
+	</select>
+	<p class="description">
+		<?php echo esc_html__( 'Auto omits the theme attribute so the widget follows each visitor\'s prefers-color-scheme setting. Choose Light or Dark to pin a fixed theme matching your site.', 'ai-chat-widget-forms-by-aish-li' ); ?>
+	</p>
+	<?php
+}
+
+/**
  * Renders the plugin settings screen.
  */
 function aishli_chat_render_settings_page() {
@@ -523,7 +582,8 @@ function aishli_chat_render_settings_page() {
 		<pre><code>[aishli_chat agent="your-account/your-agent"]
 [aishli_chat agent="demo/restaurant" dock="true" open="true"]
 [aishli_chat agent="your-account/support" max="true"]
-[aishli_chat agent="your-account/support" page_context="off"]</code></pre>
+[aishli_chat agent="your-account/support" page_context="off"]
+[aishli_chat agent="your-account/support" theme="light"]</code></pre>
 
 		<p class="description">
 			<?php

@@ -12,7 +12,7 @@ Try the live sandbox without signup at [trychatwidget.com](https://trychatwidget
 ## Features
 
 - Admin settings page under **Settings -> AIsh.li Chat** with automatic site origin detection for domain whitelisting
-- Sitewide floating footer widget toggle (`open`, `max`, `dock`, `page_context`)
+- Sitewide floating footer widget toggle (`open`, `max`, `dock`, `page_context`, `theme`)
 - `[aishli_chat]` shortcode for embedding on specific pages or posts
 - ES module script loading (`wp_enqueue_script_module()` on WP 6.5+, classic fallback on WP 6.2–6.4)
 - Zero Google Analytics or advertising cookies inside embedded `<ai-chat>` widgets
@@ -25,6 +25,7 @@ Try the live sandbox without signup at [trychatwidget.com](https://trychatwidget
 [aishli_chat agent="demo/restaurant" dock="true" open="true"]
 [aishli_chat agent="your-account/support" max="true"]
 [aishli_chat agent="your-account/support" page_context="off"]
+[aishli_chat agent="your-account/support" theme="light"]
 ```
 
 ## Local Testing with WordPress Playground
