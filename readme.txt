@@ -1,18 +1,18 @@
-=== AI Chat Widget & Forms by AIsh.li ===
+=== AIsh.li AI Chat Widget & Forms ===
 Contributors: aishli
-Tags: ai chat, chat widget, chatbot, conversational form, gemini
+Tags: ai chat, chat widget, chatbot, conversational form, survey
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Embed privacy-first AI chat widgets and JSON Schema conversational forms on any WordPress site with origin whitelisting and zero model training.
+Privacy-first AI chat widget, support chatbot, and conversational forms & surveys with JSON Schema output and zero model training.
 
 == Description ==
 
-**AI Chat Widget & Forms by AIsh.li** connects your WordPress site to custom AI agents, customer support chat widgets, and progressive JSON Schema conversational forms powered by [AIsh.li](https://aish.li).
+**AIsh.li AI Chat Widget & Forms** connects your WordPress site to custom AI agents, customer support chatbots, and progressive JSON Schema conversational forms and surveys powered by [AIsh.li](https://aish.li).
 
 Instead of loading bloated scripts that clash with your theme CSS, the widget renders as a lightweight `<ai-chat>` Web Component isolated inside a sandboxed iframe with domain origin whitelisting.
 
@@ -20,7 +20,7 @@ Instead of loading bloated scripts that clash with your theme CSS, the widget re
 
 * **Two-Step Setup**: Enter your Public Agent ID under **Settings -> AIsh.li Chat** and whitelist your site domain.
 * **Sitewide Widget or `[aishli_chat]` Shortcode**: Show the floating widget across all public pages, or place it selectively on Support, Contact, or Booking pages.
-* **Conversational Forms**: Collect structured lead, booking, or support fields through natural multi-turn dialogue.
+* **Conversational Forms & Surveys**: Collect structured lead, booking, survey, or support fields through natural multi-turn dialogue.
 * **Sandboxed iframe Isolation**: Zero CSS/JS collisions with your WordPress theme or page builder.
 * **Zero Tracking Cookies in Widget**: Embedded `<ai-chat>` widgets do not load Google Analytics, advertising cookies, or session replay scripts.
 * **Commercial Zero-Training Inference**: Prompts and visitor conversations are not used to train foundation models.
@@ -30,7 +30,7 @@ Try the interactive sandbox without signup at [trychatwidget.com](https://trycha
 
 == Installation ==
 
-1. Upload the `ai-chat-widget-forms-by-aish-li` folder to `/wp-content/plugins/` (or install via **Plugins -> Add New**).
+1. Upload the `aishli-ai-chat-widget-forms` folder to `/wp-content/plugins/` (or install via **Plugins -> Add New**).
 2. Activate the plugin through the **Plugins** screen in WordPress.
 3. Whitelist your site origin (shown automatically on the plugin settings page) under [Widget Sites](https://aish.li/en/keys/widgets) in your AIsh.li account.
 4. Set your agent visibility to **Public** under [Agents](https://aish.li/en/agents).
@@ -81,6 +81,11 @@ No. Commercial inference APIs used by AIsh.li prohibit training foundation model
 2. Embedded <ai-chat> widget running inside a sandboxed iframe on a WordPress page.
 
 == Changelog ==
+
+= 1.0.1 =
+* Renamed plugin to AIsh.li AI Chat Widget & Forms with slug and text domain `aishli-ai-chat-widget-forms`.
+* Added `theme` setting and shortcode attribute (`auto`, `light`, `dark`).
+* Added `page_context` setting and shortcode attribute (`on`/`off`) for sanitized page URL sharing, and removed deprecated `history` attribute.
 
 = 1.0.0 =
 * Initial release with Settings API configuration, automatic site origin helper, sitewide footer embed, `[aishli_chat]` shortcode, ES module script loading, and clean uninstall support.

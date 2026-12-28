@@ -1,9 +1,9 @@
-# AI Chat Widget & Forms by AIsh.li (WordPress Plugin)
+# AIsh.li AI Chat Widget & Forms (WordPress Plugin)
 
 Official WordPress plugin for **[AIsh.li](https://aish.li)** — embed privacy-first AI support chat widgets and JSON Schema conversational forms on any WordPress site using a lightweight `<ai-chat>` Web Component isolated inside a sandboxed iframe.
 
-- **WordPress.org slug**: `ai-chat-widget-forms-by-aish-li`
-- **Display Title**: AI Chat Widget & Forms by AIsh.li
+- **WordPress.org slug**: `aishli-ai-chat-widget-forms`
+- **Display Title**: AIsh.li AI Chat Widget & Forms
 - **Requires**: WordPress 6.2+, PHP 7.4+
 - **License**: GPL-2.0-or-later
 

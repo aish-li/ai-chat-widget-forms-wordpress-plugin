@@ -1,23 +1,23 @@
 <?php
 /**
- * Plugin Name:       AI Chat Widget & Forms by AIsh.li
+ * Plugin Name:       AIsh.li AI Chat Widget & Forms
  * Plugin URI:        https://aish.li/en/docs/widget
  * Description:       Embed privacy-first AI chat widgets and JSON Schema conversational forms on any WordPress site.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            AIsh.li
  * Author URI:        https://aish.li
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       ai-chat-widget-forms-by-aish-li
+ * Text Domain:       aishli-ai-chat-widget-forms
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AISHLI_CHAT_VERSION', '1.0.0' );
+define( 'AISHLI_CHAT_VERSION', '1.0.1' );
 define( 'AISHLI_CHAT_OPTION', 'aishli_chat_settings' );
 define( 'AISHLI_CHAT_SCRIPT_HANDLE', 'aishli-chat-widget' );
 define( 'AISHLI_CHAT_SCRIPT_URL', 'https://widget.aish.li/widget.js' );
@@ -148,7 +148,7 @@ function aishli_chat_sanitize_settings( $input ) {
 		add_settings_error(
 			AISHLI_CHAT_OPTION,
 			'aishli_chat_invalid_agent',
-			__( 'Agent ID must use the format account/agent (letters, numbers, dots, underscores, and hyphens only).', 'ai-chat-widget-forms-by-aish-li' )
+			__( 'Agent ID must use the format account/agent (letters, numbers, dots, underscores, and hyphens only).', 'aishli-ai-chat-widget-forms' )
 		);
 		$agent = (string) $previous['agent'];
 	} else {
@@ -162,7 +162,7 @@ function aishli_chat_sanitize_settings( $input ) {
 		'max'          => ! empty( $input['max'] ),
 		'dock'         => ! empty( $input['dock'] ),
 		'page_context' => ! empty( $input['page_context'] ),
-		'theme'        => aishli_chat_sanitize_theme( isset( $input['theme'] ) ? wp_unslash( $input['theme'] ) : 'auto' ),
+		'theme'        => aishli_chat_sanitize_theme( isset( $input['theme'] ) ? sanitize_text_field( wp_unslash( $input['theme'] ) ) : 'auto' ),
 	);
 }
 
@@ -358,10 +358,10 @@ add_shortcode( 'aishli_chat', 'aishli_chat_shortcode' );
  */
 function aishli_chat_register_admin_menu() {
 	add_options_page(
-		__( 'AI Chat Widget & Forms by AIsh.li', 'ai-chat-widget-forms-by-aish-li' ),
-		__( 'AIsh.li Chat', 'ai-chat-widget-forms-by-aish-li' ),
+		__( 'AIsh.li AI Chat Widget & Forms', 'aishli-ai-chat-widget-forms' ),
+		__( 'AIsh.li Chat', 'aishli-ai-chat-widget-forms' ),
 		'manage_options',
-		'ai-chat-widget-forms-by-aish-li',
+		'aishli-ai-chat-widget-forms',
 		'aishli_chat_render_settings_page'
 	);
 }
@@ -383,84 +383,84 @@ function aishli_chat_register_settings() {
 
 	add_settings_section(
 		'aishli_chat_main_section',
-		__( 'Widget Configuration', 'ai-chat-widget-forms-by-aish-li' ),
+		__( 'Widget Configuration', 'aishli-ai-chat-widget-forms' ),
 		'__return_empty_string',
-		'ai-chat-widget-forms-by-aish-li'
+		'aishli-ai-chat-widget-forms'
 	);
 
 	add_settings_field(
 		'aishli_chat_agent',
-		__( 'Default Agent ID', 'ai-chat-widget-forms-by-aish-li' ),
+		__( 'Default Agent ID', 'aishli-ai-chat-widget-forms' ),
 		'aishli_chat_field_agent',
-		'ai-chat-widget-forms-by-aish-li',
+		'aishli-ai-chat-widget-forms',
 		'aishli_chat_main_section'
 	);
 
 	add_settings_field(
 		'aishli_chat_enabled',
-		__( 'Sitewide Footer Widget', 'ai-chat-widget-forms-by-aish-li' ),
+		__( 'Sitewide Footer Widget', 'aishli-ai-chat-widget-forms' ),
 		'aishli_chat_field_checkbox',
-		'ai-chat-widget-forms-by-aish-li',
+		'aishli-ai-chat-widget-forms',
 		'aishli_chat_main_section',
 		array(
 			'key'   => 'enabled',
-			'label' => __( 'Display the floating <ai-chat> widget on all public pages', 'ai-chat-widget-forms-by-aish-li' ),
+			'label' => __( 'Display the floating <ai-chat> widget on all public pages', 'aishli-ai-chat-widget-forms' ),
 		)
 	);
 
 	add_settings_field(
 		'aishli_chat_open',
-		__( 'Open on Load', 'ai-chat-widget-forms-by-aish-li' ),
+		__( 'Open on Load', 'aishli-ai-chat-widget-forms' ),
 		'aishli_chat_field_checkbox',
-		'ai-chat-widget-forms-by-aish-li',
+		'aishli-ai-chat-widget-forms',
 		'aishli_chat_main_section',
 		array(
 			'key'   => 'open',
-			'label' => __( 'Open the widget automatically instead of starting minimized', 'ai-chat-widget-forms-by-aish-li' ),
+			'label' => __( 'Open the widget automatically instead of starting minimized', 'aishli-ai-chat-widget-forms' ),
 		)
 	);
 
 	add_settings_field(
 		'aishli_chat_max',
-		__( 'Maximized Mode', 'ai-chat-widget-forms-by-aish-li' ),
+		__( 'Maximized Mode', 'aishli-ai-chat-widget-forms' ),
 		'aishli_chat_field_checkbox',
-		'ai-chat-widget-forms-by-aish-li',
+		'aishli-ai-chat-widget-forms',
 		'aishli_chat_main_section',
 		array(
 			'key'   => 'max',
-			'label' => __( 'Start maximized or enable fullscreen toggle expansion', 'ai-chat-widget-forms-by-aish-li' ),
+			'label' => __( 'Start maximized or enable fullscreen toggle expansion', 'aishli-ai-chat-widget-forms' ),
 		)
 	);
 
 	add_settings_field(
 		'aishli_chat_dock',
-		__( 'Docked Side Panel', 'ai-chat-widget-forms-by-aish-li' ),
+		__( 'Docked Side Panel', 'aishli-ai-chat-widget-forms' ),
 		'aishli_chat_field_checkbox',
-		'ai-chat-widget-forms-by-aish-li',
+		'aishli-ai-chat-widget-forms',
 		'aishli_chat_main_section',
 		array(
 			'key'   => 'dock',
-			'label' => __( 'Dock as a right-hand side panel on desktop screens (>= 1024px)', 'ai-chat-widget-forms-by-aish-li' ),
+			'label' => __( 'Dock as a right-hand side panel on desktop screens (>= 1024px)', 'aishli-ai-chat-widget-forms' ),
 		)
 	);
 
 	add_settings_field(
 		'aishli_chat_page_context',
-		__( 'Share Page URL Context', 'ai-chat-widget-forms-by-aish-li' ),
+		__( 'Share Page URL Context', 'aishli-ai-chat-widget-forms' ),
 		'aishli_chat_field_checkbox',
-		'ai-chat-widget-forms-by-aish-li',
+		'aishli-ai-chat-widget-forms',
 		'aishli_chat_main_section',
 		array(
 			'key'   => 'page_context',
-			'label' => __( 'Share sanitized page URL (origin + path only; query strings and hashes stripped). Uncheck to emit page-context="off". Only publicly accessible pages can be fetched by HTTP-enabled agents.', 'ai-chat-widget-forms-by-aish-li' ),
+			'label' => __( 'Share sanitized page URL (origin + path only; query strings and hashes stripped). Uncheck to emit page-context="off". Only publicly accessible pages can be fetched by HTTP-enabled agents.', 'aishli-ai-chat-widget-forms' ),
 		)
 	);
 
 	add_settings_field(
 		'aishli_chat_theme',
-		__( 'Color Theme', 'ai-chat-widget-forms-by-aish-li' ),
+		__( 'Color Theme', 'aishli-ai-chat-widget-forms' ),
 		'aishli_chat_field_theme',
-		'ai-chat-widget-forms-by-aish-li',
+		'aishli-ai-chat-widget-forms',
 		'aishli_chat_main_section'
 	);
 }
@@ -484,7 +484,7 @@ function aishli_chat_field_agent() {
 		<?php
 		printf(
 			/* translators: %s: link to AIsh.li Agents directory */
-			esc_html__( 'Enter a Public agent ID from %s (for example: demo/restaurant or your-account/support).', 'ai-chat-widget-forms-by-aish-li' ),
+			esc_html__( 'Enter a Public agent ID from %s (for example: demo/restaurant or your-account/support).', 'aishli-ai-chat-widget-forms' ),
 			'<a href="' . esc_url( 'https://aish.li/en/agents' ) . '" target="_blank" rel="noopener">AIsh.li Agents</a>'
 		);
 		?>
@@ -527,17 +527,17 @@ function aishli_chat_field_theme() {
 		name="<?php echo esc_attr( AISHLI_CHAT_OPTION ); ?>[theme]"
 	>
 		<option value="auto" <?php selected( $theme, 'auto' ); ?>>
-			<?php echo esc_html__( 'Auto (match visitor system preference)', 'ai-chat-widget-forms-by-aish-li' ); ?>
+			<?php echo esc_html__( 'Auto (match visitor system preference)', 'aishli-ai-chat-widget-forms' ); ?>
 		</option>
 		<option value="light" <?php selected( $theme, 'light' ); ?>>
-			<?php echo esc_html__( 'Light', 'ai-chat-widget-forms-by-aish-li' ); ?>
+			<?php echo esc_html__( 'Light', 'aishli-ai-chat-widget-forms' ); ?>
 		</option>
 		<option value="dark" <?php selected( $theme, 'dark' ); ?>>
-			<?php echo esc_html__( 'Dark', 'ai-chat-widget-forms-by-aish-li' ); ?>
+			<?php echo esc_html__( 'Dark', 'aishli-ai-chat-widget-forms' ); ?>
 		</option>
 	</select>
 	<p class="description">
-		<?php echo esc_html__( 'Auto omits the theme attribute so the widget follows each visitor\'s prefers-color-scheme setting. Choose Light or Dark to pin a fixed theme matching your site.', 'ai-chat-widget-forms-by-aish-li' ); ?>
+		<?php echo esc_html__( 'Auto omits the theme attribute so the widget follows each visitor\'s prefers-color-scheme setting. Choose Light or Dark to pin a fixed theme matching your site.', 'aishli-ai-chat-widget-forms' ); ?>
 	</p>
 	<?php
 }
@@ -552,15 +552,15 @@ function aishli_chat_render_settings_page() {
 	$origin = aishli_chat_site_origin();
 	?>
 	<div class="wrap">
-		<h1><?php echo esc_html__( 'AI Chat Widget & Forms by AIsh.li', 'ai-chat-widget-forms-by-aish-li' ); ?></h1>
+		<h1><?php echo esc_html__( 'AIsh.li AI Chat Widget & Forms', 'aishli-ai-chat-widget-forms' ); ?></h1>
 
 		<div class="notice notice-info inline">
 			<p>
-				<strong><?php echo esc_html__( 'Setup Checklist:', 'ai-chat-widget-forms-by-aish-li' ); ?></strong>
+				<strong><?php echo esc_html__( 'Setup Checklist:', 'aishli-ai-chat-widget-forms' ); ?></strong>
 				<?php
 				printf(
 					/* translators: 1: site origin, 2: link to Widget Sites page, 3: link to Agents page */
-					esc_html__( '1) Whitelist %1$s under %2$s. 2) Set your agent visibility to Public under %3$s. 3) Enter your Agent ID below and save.', 'ai-chat-widget-forms-by-aish-li' ),
+					esc_html__( '1) Whitelist %1$s under %2$s. 2) Set your agent visibility to Public under %3$s. 3) Enter your Agent ID below and save.', 'aishli-ai-chat-widget-forms' ),
 					'<code>' . esc_html( $origin ) . '</code>',
 					'<a href="' . esc_url( 'https://aish.li/en/keys/widgets' ) . '" target="_blank" rel="noopener">Widget Sites</a>',
 					'<a href="' . esc_url( 'https://aish.li/en/agents' ) . '" target="_blank" rel="noopener">Agents</a>'
@@ -572,13 +572,13 @@ function aishli_chat_render_settings_page() {
 		<form method="post" action="options.php">
 			<?php
 			settings_fields( 'aishli_chat_settings_group' );
-			do_settings_sections( 'ai-chat-widget-forms-by-aish-li' );
+			do_settings_sections( 'aishli-ai-chat-widget-forms' );
 			submit_button();
 			?>
 		</form>
 
-		<h2><?php echo esc_html__( 'Shortcode Usage', 'ai-chat-widget-forms-by-aish-li' ); ?></h2>
-		<p><?php echo esc_html__( 'Embed the widget or a conversational form on specific pages or posts with the [aishli_chat] shortcode:', 'ai-chat-widget-forms-by-aish-li' ); ?></p>
+		<h2><?php echo esc_html__( 'Shortcode Usage', 'aishli-ai-chat-widget-forms' ); ?></h2>
+		<p><?php echo esc_html__( 'Embed the widget or a conversational form on specific pages or posts with the [aishli_chat] shortcode:', 'aishli-ai-chat-widget-forms' ); ?></p>
 		<pre><code>[aishli_chat agent="your-account/your-agent"]
 [aishli_chat agent="demo/restaurant" dock="true" open="true"]
 [aishli_chat agent="your-account/support" max="true"]
@@ -589,7 +589,7 @@ function aishli_chat_render_settings_page() {
 			<?php
 			printf(
 				/* translators: 1: docs link, 2: live sandbox link */
-				esc_html__( 'Documentation: %1$s | Interactive Demo Sandbox: %2$s', 'ai-chat-widget-forms-by-aish-li' ),
+				esc_html__( 'Documentation: %1$s | Interactive Demo Sandbox: %2$s', 'aishli-ai-chat-widget-forms' ),
 				'<a href="' . esc_url( 'https://aish.li/en/docs/widget' ) . '" target="_blank" rel="noopener">aish.li/en/docs/widget</a>',
 				'<a href="' . esc_url( 'https://trychatwidget.com' ) . '" target="_blank" rel="noopener">trychatwidget.com</a>'
 			);
@@ -606,10 +606,10 @@ function aishli_chat_render_settings_page() {
  * @return string[]
  */
 function aishli_chat_action_links( $links ) {
-	$url = admin_url( 'options-general.php?page=ai-chat-widget-forms-by-aish-li' );
+	$url = admin_url( 'options-general.php?page=aishli-ai-chat-widget-forms' );
 	array_unshift(
 		$links,
-		'<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'ai-chat-widget-forms-by-aish-li' ) . '</a>'
+		'<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'aishli-ai-chat-widget-forms' ) . '</a>'
 	);
 	return $links;
 }
