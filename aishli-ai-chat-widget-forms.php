@@ -3,7 +3,7 @@
  * Plugin Name:       AIsh.li AI Chat Widget & Forms
  * Plugin URI:        https://aish.li/en/docs/widget
  * Description:       Embed privacy-first AI chat widgets and JSON Schema conversational forms on any WordPress site.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            AIsh.li
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AISHLI_CHAT_VERSION', '1.0.1' );
+define( 'AISHLI_CHAT_VERSION', '1.0.2' );
 define( 'AISHLI_CHAT_OPTION', 'aishli_chat_settings' );
 define( 'AISHLI_CHAT_SCRIPT_HANDLE', 'aishli-chat-widget' );
 define( 'AISHLI_CHAT_SCRIPT_URL', 'https://widget.aish.li/widget.js' );

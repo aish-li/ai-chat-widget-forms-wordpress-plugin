@@ -3,7 +3,7 @@ Contributors: aishli
 Tags: ai chat, chat widget, chatbot, conversational form, survey
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -81,6 +81,9 @@ No. Commercial inference APIs used by AIsh.li prohibit training foundation model
 2. Embedded <ai-chat> widget running inside a sandboxed iframe on a WordPress page.
 
 == Changelog ==
+
+= 1.0.2 =
+* Initial WordPress.org Plugin Directory release with plugin screenshots and 128x128 icon asset.
 
 = 1.0.1 =
 * Renamed plugin to AIsh.li AI Chat Widget & Forms with slug and text domain `aishli-ai-chat-widget-forms`.
